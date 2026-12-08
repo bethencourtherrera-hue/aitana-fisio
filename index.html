@@ -1,961 +1,320 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nocta Studio · Diseño web que transforma negocios</title>
-<meta name="description" content="Estudio de diseño web especializado en negocios que quieren destacar online. Webs únicas, pensadas al detalle.">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aitana Arroyo Fisioterapia · Los Llanos</title>
+<meta name="description" content="Fisioterapia deportiva, lesiones y dolor crónico en plena plaza de Los Llanos de Aridane. Reserva tu cita por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2BD1'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' font-family='Impact,sans-serif' fill='%23D7FF3C'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#070707;--bg2:#0d0d0d;--card:#131313;--card-h:#1a1a1a;
-  --accent:#5b7cff;--accent2:#7c93ff;--accent-glow:rgba(91,124,255,.25);
-  --gold:#d4b671;--gold2:#f5dea0;--gold-glow:rgba(212,182,113,.2);
-  --white:#f5f2e8;--off:#c8c4b8;--dim:#6a6862;--dimmer:#3a3834;
-  --line:#1c1c1c;--line2:#252525;
-}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;line-height:1.5;cursor:none}
-
-/* CUSTOM CURSOR */
-.cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:10000;transition:transform .15s ease;mix-blend-mode:difference;top:0;left:0}
-.cursor-ring{position:fixed;width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transition:all .3s cubic-bezier(.16,1,.3,1);top:0;left:0;transform:translate(-50%,-50%)}
-.cursor-ring.hovering{width:70px;height:70px;background:var(--gold);mix-blend-mode:difference}
-@media(hover:none){body{cursor:auto}.cursor,.cursor-ring{display:none}}
-
-/* NOISE OVERLAY */
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-/* AMBIENT GLOW ORBS */
-.glow-orb{position:fixed;width:700px;height:700px;border-radius:50%;pointer-events:none;z-index:0;filter:blur(100px);opacity:.5}
-.glow-orb-1{top:-30%;left:-15%;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);animation:float1 20s ease-in-out infinite}
-.glow-orb-2{bottom:-30%;right:-15%;background:radial-gradient(circle,var(--gold-glow) 0%,transparent 70%);animation:float2 25s ease-in-out infinite}
-.glow-orb-3{top:40%;left:50%;background:radial-gradient(circle,rgba(124,147,255,.12) 0%,transparent 70%);animation:float3 30s ease-in-out infinite;width:500px;height:500px}
-@keyframes float1{0%,100%{transform:translate(0,0)}33%{transform:translate(150px,80px)}66%{transform:translate(60px,150px)}}
-@keyframes float2{0%,100%{transform:translate(0,0)}33%{transform:translate(-120px,-90px)}66%{transform:translate(-40px,40px)}}
-@keyframes float3{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-30%,-70%)}}
-
-/* SCROLL PROGRESS BAR */
-.progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--gold));z-index:200;width:0%;transition:width .1s;box-shadow:0 0 10px var(--accent-glow)}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 40px;display:flex;justify-content:space-between;align-items:center;
-  background:rgba(7,7,7,.6);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid transparent;transition:all .4s}
-nav.scrolled{border-bottom-color:var(--line);padding:16px 40px;background:rgba(7,7,7,.85)}
-nav .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
-nav .brand-mark{width:32px;height:32px;position:relative;animation:rotate 20s linear infinite}
-@keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-nav .brand-text{font-family:'Instrument Serif',serif;font-size:1.3rem;letter-spacing:4px;font-style:italic}
-nav .brand-text b{font-style:normal;font-weight:400;color:var(--gold)}
-nav .links{display:flex;gap:36px;align-items:center}
-nav .links a{color:var(--dim);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.5px;transition:color .3s;position:relative}
-nav .links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s cubic-bezier(.16,1,.3,1)}
-nav .links a:hover{color:var(--white)}
-nav .links a:hover::after{width:100%}
-nav .cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;padding:11px 24px;border-radius:100px;font-size:.78rem;font-weight:600;letter-spacing:.5px;text-decoration:none;transition:all .4s;position:relative;overflow:hidden}
-nav .cta::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-100%);transition:transform .4s}
-nav .cta:hover::before{transform:translateX(0)}
-nav .cta span{position:relative;z-index:1;mix-blend-mode:difference;color:white}
-nav .cta:hover{transform:translateY(-2px);box-shadow:0 12px 40px var(--gold-glow)}
-@media(max-width:768px){nav .links a:not(.cta){display:none}nav{padding:16px 20px}}
-
-/* HERO */
-.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:120px 24px 80px}
-.hero-bg-text{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-family:'Instrument Serif',serif;font-size:clamp(12rem,28vw,32rem);color:transparent;-webkit-text-stroke:1px rgba(212,182,113,.08);letter-spacing:-8px;pointer-events:none;white-space:nowrap;z-index:0;animation:bgFade 3s ease forwards}
-@keyframes bgFade{from{opacity:0}to{opacity:1}}
-
-.hero-content{position:relative;z-index:2;max-width:1200px;width:100%;text-align:center}
-
-.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border-radius:100px;border:1px solid var(--line2);background:rgba(255,255,255,.02);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--off);margin-bottom:40px;
-  opacity:0;animation:fadeUp 1s ease .2s forwards;backdrop-filter:blur(10px)}
-.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s ease-in-out infinite;box-shadow:0 0 10px var(--gold)}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
-
-.hero h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(3rem,11vw,8.5rem);line-height:.92;letter-spacing:-3px;margin-bottom:36px}
-.hero h1 .line{display:block;overflow:hidden}
-.hero h1 .word{display:inline-block;transform:translateY(100%);opacity:0;animation:wordUp 1.2s cubic-bezier(.16,1,.3,1) forwards}
-.hero h1 .word:nth-child(1){animation-delay:.3s}
-.hero h1 .word:nth-child(2){animation-delay:.45s}
-.hero h1 .word:nth-child(3){animation-delay:.6s}
-.hero h1 .italic{font-style:italic;color:var(--gold);position:relative;display:inline-block}
-.hero h1 .italic::after{content:'';position:absolute;bottom:8px;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:underline 1.5s cubic-bezier(.16,1,.3,1) 1.3s forwards;opacity:.3}
-@keyframes underline{to{transform:scaleX(1)}}
-.hero h1 .through{text-decoration:line-through;text-decoration-color:var(--dimmer);opacity:.4;font-size:.7em}
-@keyframes wordUp{to{transform:translateY(0);opacity:1}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-
-.hero-sub{font-size:1.15rem;color:var(--off);max-width:580px;margin:0 auto 48px;line-height:1.6;opacity:0;animation:fadeUp 1s ease 1s forwards}
-.hero-sub b{color:var(--white);font-weight:500}
-
-.hero-cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 1s ease 1.2s forwards}
-.btn-primary{background:var(--white);color:var(--bg);padding:18px 36px;border-radius:100px;font-size:.9rem;font-weight:600;letter-spacing:.3px;text-decoration:none;transition:all .4s cubic-bezier(.16,1,.3,1);display:inline-flex;align-items:center;gap:10px;border:1px solid var(--white);position:relative;overflow:hidden}
-.btn-primary::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateY(100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}
-.btn-primary:hover::before{transform:translateY(0)}
-.btn-primary span{position:relative;z-index:1}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(212,182,113,.2)}
-.btn-primary .arrow{transition:transform .4s;display:inline-block}
-.btn-primary:hover .arrow{transform:translateX(6px)}
-.btn-ghost{background:transparent;color:var(--white);padding:18px 36px;border-radius:100px;font-size:.9rem;font-weight:500;letter-spacing:.3px;text-decoration:none;border:1px solid var(--line2);transition:all .3s}
-.btn-ghost:hover{border-color:var(--gold);background:rgba(212,182,113,.04);color:var(--gold)}
-
-.hero-stats{margin-top:120px;display:flex;gap:48px;justify-content:center;flex-wrap:wrap;padding-top:48px;border-top:1px solid var(--line);opacity:0;animation:fadeUp 1s ease 1.5s forwards}
-.hero-stat{text-align:center}
-.hero-stat .num{font-family:'Instrument Serif',serif;font-size:2.4rem;color:var(--gold);letter-spacing:-1px}
-.hero-stat .label{font-size:.7rem;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
-
-.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.65rem;letter-spacing:3px;color:var(--dim);text-transform:uppercase;opacity:0;animation:fadeUp 1s ease 1.8s forwards}
-.scroll-hint .line-v{width:1px;height:50px;background:linear-gradient(var(--gold),transparent);animation:scrollLine 2.5s ease-in-out infinite}
-@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;opacity:0}30%{opacity:1}60%{transform:scaleY(1);transform-origin:top;opacity:1}61%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom;opacity:0}}
-
-/* SECTIONS */
-section{padding:160px 24px;max-width:1280px;margin:0 auto;position:relative;z-index:1}
-.s-eyebrow{display:flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:500}
-.s-eyebrow .num{font-family:'JetBrains Mono',monospace;color:var(--dim);font-size:.7rem}
-.s-eyebrow .line-h{flex:1;max-width:60px;height:1px;background:var(--gold);opacity:.3}
-.s-title{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.5rem,6vw,4.8rem);line-height:1;letter-spacing:-2px;margin-bottom:28px;max-width:900px}
-.s-title .italic{font-style:italic;color:var(--gold)}
-.s-desc{font-size:1.05rem;color:var(--off);max-width:580px;line-height:1.7;margin-bottom:80px}
-
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(60px);transition:all 1.2s cubic-bezier(.16,1,.3,1)}
-.reveal.in{opacity:1;transform:translateY(0)}
-.reveal-scale{opacity:0;transform:scale(.92);transition:all 1.2s cubic-bezier(.16,1,.3,1)}
-.reveal-scale.in{opacity:1;transform:scale(1)}
-
-/* MARQUEE */
-.marquee{padding:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;margin:40px 0;background:var(--bg2)}
-.marquee-track{display:flex;gap:80px;animation:marquee 30s linear infinite;white-space:nowrap;align-items:center}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.marquee-item{font-family:'Instrument Serif',serif;font-size:clamp(2rem,5vw,4rem);color:var(--dimmer);font-style:italic;letter-spacing:-1px;flex-shrink:0}
-.marquee-dot{font-size:2rem;color:var(--gold)}
-
-/* MANIFESTO */
-.manifesto{padding:180px 24px;max-width:1100px;margin:0 auto;text-align:center;position:relative}
-.manifesto-text{font-family:'Instrument Serif',serif;font-size:clamp(1.8rem,4.5vw,3.4rem);line-height:1.25;letter-spacing:-1px;color:var(--white)}
-.manifesto-text .highlight{font-style:italic;color:var(--gold)}
-.manifesto-text .subtle{color:var(--dim);display:block;margin-top:16px;font-size:.7em}
-
-/* WORK */
-.work-grid{display:grid;grid-template-columns:1fr;gap:140px}
-.work-item{position:relative;cursor:none}
-.work-item.offset-r{padding-left:10%}
-.work-item.offset-l{padding-right:10%}
-@media(max-width:768px){.work-item.offset-r,.work-item.offset-l{padding:0}}
-
-.work-visual{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/10;background:var(--card);transition:all .6s cubic-bezier(.16,1,.3,1)}
-.work-visual::before{content:'';position:absolute;inset:0;border-radius:24px;border:1px solid var(--line2);z-index:3;pointer-events:none;transition:border-color .4s}
-.work-item:hover .work-visual{transform:translateY(-8px) scale(1.01)}
-.work-item:hover .work-visual::before{border-color:var(--gold)}
-.work-item:hover .work-visual{box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 80px rgba(212,182,113,.1)}
-
-.browser-frame{position:absolute;inset:0;display:flex;flex-direction:column}
-.browser-bar{height:40px;background:var(--bg2);display:flex;align-items:center;padding:0 18px;gap:6px;border-bottom:1px solid var(--line);position:relative;z-index:2}
-.browser-bar .dot{width:11px;height:11px;border-radius:50%}
-.browser-bar .dot:nth-child(1){background:#ff5f57}
-.browser-bar .dot:nth-child(2){background:#febc2e}
-.browser-bar .dot:nth-child(3){background:#28c840}
-.browser-bar .url{margin-left:20px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--dim);background:var(--bg);padding:5px 14px;border-radius:6px;flex:1;max-width:320px;border:1px solid var(--line)}
-
-.browser-content{flex:1;position:relative;overflow:hidden}
-.bc-hover-hint{position:absolute;bottom:20px;right:20px;z-index:5;background:var(--white);color:var(--bg);padding:8px 16px;border-radius:100px;font-size:.7rem;font-weight:600;letter-spacing:.5px;opacity:0;transform:translateY(10px);transition:all .4s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;gap:6px}
-.work-item:hover .bc-hover-hint{opacity:1;transform:translateY(0)}
-
-/* WORK 1 */
-.work-1 .browser-content{background:linear-gradient(135deg,#1a0d00 0%,#0a0500 100%)}
-.work-1 .bc-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:40px;text-align:center;transition:transform .6s}
-.work-item:hover .work-1 .bc-inner{transform:scale(1.05)}
-.work-1 .bc-brand{font-family:'Instrument Serif',serif;font-style:italic;font-size:2.8rem;color:var(--gold);letter-spacing:-1px;margin-bottom:8px}
-.work-1 .bc-sub{font-size:.65rem;letter-spacing:5px;color:#8a6a3a;text-transform:uppercase}
-.work-1 .bc-line{width:70px;height:1px;background:var(--gold);margin:24px 0}
-.work-1 .bc-menu{display:flex;gap:28px;font-size:.62rem;color:#6a4a1a;letter-spacing:3px}
-
-/* WORK 2 */
-.work-2 .browser-content{background:linear-gradient(135deg,#0d1208 0%,#050700 100%)}
-.work-2 .bc-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:40px;text-align:center;transition:transform .6s}
-.work-item:hover .work-2 .bc-inner{transform:scale(1.05)}
-.work-2 .bc-brand{font-family:'Instrument Serif',serif;font-size:2.8rem;color:#b8a668;letter-spacing:-1px;margin-bottom:8px}
-.work-2 .bc-sub{font-size:.65rem;letter-spacing:5px;color:#5a5030;text-transform:uppercase}
-.work-2 .bc-line{width:70px;height:1px;background:#b8a668;margin:24px 0}
-.work-2 .bc-menu{display:flex;gap:28px;font-size:.62rem;color:#4a4020;letter-spacing:3px}
-
-/* WORK 3 */
-.work-3 .browser-content{background:linear-gradient(135deg,#0d0d12 0%,#000005 100%)}
-.work-3 .bc-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:40px;text-align:center;transition:transform .6s}
-.work-item:hover .work-3 .bc-inner{transform:scale(1.05)}
-.work-3 .bc-brand{font-family:'Instrument Serif',serif;font-style:italic;font-size:2.8rem;color:#c8c4b8;letter-spacing:-1px;margin-bottom:8px}
-.work-3 .bc-sub{font-size:.65rem;letter-spacing:5px;color:#5a5850;text-transform:uppercase}
-.work-3 .bc-line{width:70px;height:1px;background:#7c93ff;margin:24px 0}
-.work-3 .bc-menu{display:flex;gap:28px;font-size:.62rem;color:#4a4850;letter-spacing:3px}
-
-.work-info{margin-top:32px;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
-.work-meta{display:flex;gap:28px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--dim);letter-spacing:1px}
-.work-meta span{display:flex;align-items:center;gap:8px}
-.work-meta .label{color:var(--dimmer)}
-.work-title{font-family:'Instrument Serif',serif;font-size:2rem;letter-spacing:-.5px;line-height:1.2;transition:color .3s}
-.work-item:hover .work-title{color:var(--gold)}
-.work-title .italic{font-style:italic;color:var(--gold)}
-.work-desc{font-size:.95rem;color:var(--off);max-width:440px;line-height:1.6;margin-top:14px}
-
-/* MODAL */
-.modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:40px;background:rgba(0,0,0,.85);backdrop-filter:blur(20px);opacity:0;transition:opacity .4s}
-.modal.active{display:flex;animation:fadeIn .4s forwards}
-@keyframes fadeIn{to{opacity:1}}
-.modal-content{background:var(--bg);border:1px solid var(--line2);border-radius:20px;width:100%;max-width:1200px;max-height:90vh;position:relative;overflow:hidden;transform:scale(.95);transition:transform .4s cubic-bezier(.16,1,.3,1)}
-.modal.active .modal-content{transform:scale(1)}
-.modal-header{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.modal-title{font-family:'Instrument Serif',serif;font-size:1.2rem;letter-spacing:-.3px}
-.modal-title .italic{font-style:italic;color:var(--gold)}
-.modal-close{background:var(--card);border:1px solid var(--line2);width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1.2rem;transition:all .3s}
-.modal-close:hover{background:var(--gold);color:var(--bg);border-color:var(--gold);transform:rotate(90deg)}
-.modal-iframe{width:100%;height:75vh;border:0;background:white}
-.modal-footer{padding:16px 24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.modal-url{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--dim)}
-.modal-external{color:var(--gold);text-decoration:none;font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:6px;transition:gap .3s}
-.modal-external:hover{gap:10px}
-
-/* PROCESS */
-.process{background:var(--bg2);padding:180px 24px;margin:80px 0;position:relative;overflow:hidden}
-.process::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.4}
-.process::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.4}
-.process-inner{max-width:1280px;margin:0 auto}
-.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:80px;position:relative}
-.process-grid::before{content:'';position:absolute;top:40px;left:5%;right:5%;height:1px;background:var(--line2);z-index:0}
-@media(max-width:900px){.process-grid{grid-template-columns:repeat(2,1fr)}.process-grid::before{display:none}}
-@media(max-width:500px){.process-grid{grid-template-columns:1fr}}
-
-.process-step{position:relative;padding-top:60px;z-index:1}
-.process-step .p-num{position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;background:var(--bg2);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--gold);transition:all .4s}
-.process-step.in .p-num{background:var(--gold);color:var(--bg);box-shadow:0 0 20px var(--gold-glow)}
-.process-step .p-label{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--dim);letter-spacing:2px;margin-bottom:12px;text-transform:uppercase}
-.process-step h3{font-family:'Instrument Serif',serif;font-size:1.6rem;letter-spacing:-.5px;margin-bottom:10px}
-.process-step p{font-size:.88rem;color:var(--off);line-height:1.6}
-
-/* PLANS */
-.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
-@media(max-width:900px){.plans-grid{grid-template-columns:1fr}}
-
-.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px;position:relative;transition:all .4s cubic-bezier(.16,1,.3,1);overflow:hidden}
-.plan::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.plan:hover{border-color:var(--line2);transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.plan:hover::before{transform:scaleX(1)}
-.plan.featured{background:linear-gradient(160deg,var(--card) 0%,#181820 100%);border-color:rgba(91,124,255,.3);transform:scale(1.03)}
-.plan.featured::before{background:var(--accent);transform:scaleX(1)}
-.plan.featured:hover{transform:scale(1.03) translateY(-8px)}
-.plan .tag{position:absolute;top:24px;right:24px;background:var(--accent);color:white;padding:4px 12px;border-radius:100px;font-size:.62rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 4px 20px var(--accent-glow)}
-.plan h3{font-family:'Instrument Serif',serif;font-size:2rem;letter-spacing:-.5px;margin-bottom:10px}
-.plan .plan-for{font-size:.8rem;color:var(--dim);margin-bottom:28px;line-height:1.5}
-.plan .price-range{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--gold);margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--line2);letter-spacing:.5px;position:relative}
-.plan .price-range::before{content:'→ ';color:var(--dim)}
-.plan ul{list-style:none;padding:0;margin-bottom:32px}
-.plan li{font-size:.85rem;color:var(--off);line-height:1.6;padding:10px 0;padding-left:24px;position:relative}
-.plan li::before{content:'';position:absolute;left:0;top:18px;width:12px;height:1px;background:var(--gold);transition:width .3s}
-.plan:hover li::before{width:16px}
-.plan .plan-cta{display:block;text-align:center;padding:16px;border-radius:100px;background:transparent;border:1px solid var(--line2);color:var(--white);text-decoration:none;font-size:.85rem;font-weight:500;transition:all .4s;position:relative;overflow:hidden}
-.plan.featured .plan-cta{background:var(--accent);border-color:var(--accent)}
-.plan .plan-cta::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}
-.plan:hover .plan-cta::before{transform:translateX(0)}
-.plan .plan-cta span{position:relative;z-index:1;mix-blend-mode:difference;color:white}
-
-/* ABOUT */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;padding:180px 24px;max-width:1200px;margin:0 auto}
-@media(max-width:900px){.about{grid-template-columns:1fr;gap:60px}}
-
-.about-visual{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--bg2) 100%);border:1px solid var(--line);transform:rotate(-2deg);transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.about-visual:hover{transform:rotate(0)}
-.about-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,var(--gold-glow) 0%,transparent 60%)}
-.about-visual-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:40px;text-align:center}
-.about-initial{font-family:'Instrument Serif',serif;font-size:14rem;line-height:1;color:var(--gold);letter-spacing:-8px;opacity:.12;position:absolute;font-style:italic}
-.about-emoji{font-size:3.5rem;margin-bottom:24px;z-index:1;animation:rotate 30s linear infinite}
-.about-tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--dim);letter-spacing:2px;z-index:1;margin-bottom:8px}
-.about-name{font-family:'Instrument Serif',serif;font-size:2.2rem;z-index:1;letter-spacing:-.5px}
-.about-name .italic{font-style:italic;color:var(--gold)}
-
-.about-content h2{font-family:'Instrument Serif',serif;font-size:clamp(2.4rem,4.5vw,3.5rem);line-height:1.1;letter-spacing:-1px;margin-bottom:28px}
-.about-content h2 .italic{font-style:italic;color:var(--gold)}
-.about-content p{font-size:1.02rem;color:var(--off);line-height:1.75;margin-bottom:22px}
-.about-content p b{color:var(--white);font-weight:500}
-.about-sig{margin-top:36px;font-family:'Instrument Serif',serif;font-style:italic;font-size:1.5rem;color:var(--gold)}
-
-/* FAQ */
-.faq-list{max-width:820px;margin:0 auto}
-.faq-item{border-bottom:1px solid var(--line);padding:32px 0;transition:all .3s}
-.faq-item:hover{border-bottom-color:var(--gold)}
-.faq-q{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
-.faq-q h3{font-family:'Instrument Serif',serif;font-size:1.4rem;letter-spacing:-.3px;font-weight:400;line-height:1.4;transition:color .3s}
-.faq-item:hover .faq-q h3{color:var(--gold)}
-.faq-toggle{width:36px;height:36px;border:1px solid var(--line2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative}
-.faq-toggle::before,.faq-toggle::after{content:'';position:absolute;background:var(--white);transition:all .4s}
-.faq-toggle::before{width:12px;height:1px}
-.faq-toggle::after{width:1px;height:12px}
-.faq-item.open .faq-toggle{background:var(--gold);border-color:var(--gold);transform:rotate(180deg)}
-.faq-item.open .faq-toggle::before{background:var(--bg)}
-.faq-item.open .faq-toggle::after{transform:rotate(90deg);background:var(--bg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.16,1,.3,1);padding-right:60px}
-.faq-item.open .faq-a{max-height:300px;margin-top:20px}
-.faq-a p{font-size:.95rem;color:var(--off);line-height:1.7}
-
-/* CTA FINAL */
-.cta-final{padding:180px 24px;text-align:center;max-width:1000px;margin:0 auto;position:relative}
-.cta-final::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:900px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 60%);pointer-events:none;z-index:-1;filter:blur(80px)}
-.cta-final h2{font-family:'Instrument Serif',serif;font-size:clamp(3rem,8vw,6rem);line-height:1;letter-spacing:-2px;margin-bottom:48px}
-.cta-final h2 .italic{font-style:italic;color:var(--gold)}
-.cta-final p{font-size:1.15rem;color:var(--off);max-width:500px;margin:0 auto 48px;line-height:1.7}
-.cta-final-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-
-/* FOOTER */
-footer{border-top:1px solid var(--line);padding:80px 40px 40px;position:relative;z-index:1}
-.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:80px}
-@media(max-width:768px){.footer-inner{grid-template-columns:1fr;gap:40px}}
-.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-.footer-brand-text{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.6rem;letter-spacing:3px}
-.footer-brand-text b{font-style:normal;font-weight:400;color:var(--gold)}
-.footer p.tagline{font-size:.9rem;color:var(--off);max-width:340px;line-height:1.7}
-.footer h4{font-size:.7rem;color:var(--dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:24px}
-.footer ul{list-style:none;padding:0}
-.footer li{margin-bottom:12px}
-.footer a{color:var(--white);text-decoration:none;font-size:.92rem;transition:color .3s}
-.footer a:hover{color:var(--gold)}
-.footer-bottom{max-width:1280px;margin:80px auto 0;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
-.footer-bottom p{font-size:.75rem;color:var(--dim);font-family:'JetBrains Mono',monospace}
-
-/* FLOATING WA */
-.wa-float{position:fixed;bottom:32px;right:32px;z-index:99;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;text-decoration:none;box-shadow:0 8px 30px rgba(37,211,102,.3);transition:all .4s cubic-bezier(.16,1,.3,1)}
-.wa-float:hover{transform:scale(1.15) rotate(15deg);box-shadow:0 16px 50px rgba(37,211,102,.5)}
-@media(max-width:768px){.wa-float{bottom:20px;right:20px;width:54px;height:54px;font-size:1.4rem}}
-
-@media(max-width:768px){
-  section{padding:100px 24px}
-  .manifesto{padding:100px 24px}
-  .about{padding:100px 24px}
-  .cta-final{padding:100px 24px}
-  .hero-stats{gap:32px;margin-top:80px}
-  .process{padding:100px 24px;margin:40px 0}
-}
+body{margin:0;background:#0E0F1A}
+a{color:#D7FF3C}a:hover{color:#FFFFFF}
+.ph{background:repeating-linear-gradient(135deg,#2A36D8 0 14px,#2531CC 14px 28px)}
+.phl{background:repeating-linear-gradient(135deg,#E3E0D6 0 14px,#ECE9E0 14px 28px)}
+button:focus-visible,a:focus-visible{outline:3px solid #D7FF3C;outline-offset:3px}
 </style>
 </head>
 <body>
+<div style="font-family: 'DM Sans', sans-serif; color: #F3F1EA; background: #0E0F1A; width: 100%; overflow: hidden">
 
-<!-- CUSTOM CURSOR -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<!-- SCROLL PROGRESS -->
-<div class="progress-bar" id="progressBar"></div>
-
-<!-- AMBIENT ORBS -->
-<div class="glow-orb glow-orb-1"></div>
-<div class="glow-orb glow-orb-2"></div>
-<div class="glow-orb glow-orb-3"></div>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="brand">
-    <div class="brand-mark">
-      <svg viewBox="0 0 32 32" fill="none" width="32" height="32">
-        <circle cx="16" cy="16" r="14" stroke="#d4b671" stroke-width="1.5"/>
-        <path d="M10 10 L22 22 M22 10 L10 22" stroke="#5b7cff" stroke-width="1" opacity=".5"/>
-        <circle cx="16" cy="16" r="3" fill="#d4b671"/>
-      </svg>
-    </div>
-    <span class="brand-text">NOCTA <b>STUDIO</b></span>
-  </a>
-  <div class="links">
-    <a href="#trabajos">Trabajos</a>
-    <a href="#proceso">Proceso</a>
-    <a href="#planes">Planes</a>
-    <a href="#sobre">Estudio</a>
-    <a href="https://wa.me/34695248495" class="cta"><span>Empezar proyecto</span></a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg-text">NOCTA</div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">
-      <span class="dot"></span>
-      <span>Estudio de diseño web</span>
-    </div>
-
-    <h1>
-      <span class="line"><span class="word">No diseñamos</span></span>
-      <span class="line"><span class="word"><span class="through">webs</span></span></span>
-      <span class="line"><span class="word"><span class="italic">experiencias.</span></span></span>
-    </h1>
-
-    <p class="hero-sub">
-      Creamos webs que <b>transforman negocios</b>.
-      Cada píxel pensado para que tus clientes te encuentren,
-      te recuerden, y te elijan.
-    </p>
-
-    <div class="hero-cta-row">
-      <a href="#trabajos" class="btn-primary">
-        <span>Ver trabajos <span class="arrow">→</span></span>
-      </a>
-      <a href="https://wa.me/34695248495" class="btn-ghost">
-        Hablemos
-      </a>
-    </div>
-
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <div class="num">7</div>
-        <div class="label">Días de entrega</div>
-      </div>
-      <div class="hero-stat">
-        <div class="num">100%</div>
-        <div class="label">A medida</div>
-      </div>
-      <div class="hero-stat">
-        <div class="num">0</div>
-        <div class="label">Plantillas</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="scroll-hint">
-    <span>Scroll</span>
-    <div class="line-v"></div>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marquee">
-  <div class="marquee-track">
-    <span class="marquee-item italic">Diseño único</span>
-    <span class="marquee-dot">·</span>
-    <span class="marquee-item">Código limpio</span>
-    <span class="marquee-dot">·</span>
-    <span class="marquee-item italic">Atención al detalle</span>
-    <span class="marquee-dot">·</span>
-    <span class="marquee-item">Entrega en días</span>
-    <span class="marquee-dot">·</span>
-    <span class="marquee-item italic">Sin plantillas</span>
-    <span class="marquee-dot">·</span>
-    <span class="marquee-item">Diseño único</span>
-    <span class="marquee-dot">·</span>
-    <span class="marquee-item">Código limpio</span>
-    <span class="marquee-dot">·</span>
-    <span class="marquee-item italic">Atención al detalle</span>
-    <span class="marquee-dot">·</span>
-    <span class="marquee-item">Entrega en días</span>
-    <span class="marquee-dot">·</span>
-    <span class="marquee-item italic">Sin plantillas</span>
-    <span class="marquee-dot">·</span>
-  </div>
+<section class="ph" style="position: relative; background-color: #1F2BD1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 22px 24px 0; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; position: relative; z-index: 2">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 0.02em">Aitana Arroyo <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px; letter-spacing: 0">fisioterapia</span></span>
+<div style="display: flex; gap: 10px; align-items: center">
+<button type="button" id="langBtn" style="font: inherit; font-weight: 700; font-size: 14px; background: transparent; color: #F3F1EA; border: 2px solid #F3F1EA; border-radius: 999px; padding: 10px 16px; cursor: pointer; min-height: 44px"><span data-t="langBtn"></span></button>
+<a href="#reserva" style="text-decoration: none; background: #D7FF3C; color: #0E0F1A; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px"><span data-t="cta"></span></a>
 </div>
-
-<!-- MANIFESTO -->
-<section class="manifesto">
-  <div class="reveal">
-    <div class="manifesto-text">
-      Tu negocio <span class="highlight">merece una web</span> que cuente su historia.
-      <span class="subtle">Una que trabaje para ti 24 horas al día, incluso cuando duermes.</span>
-    </div>
-  </div>
-</section>
-
-<!-- TRABAJOS -->
-<section id="trabajos">
-  <div class="reveal">
-    <div class="s-eyebrow">
-      <span class="num">01</span>
-      <span>Trabajos seleccionados</span>
-      <div class="line-h"></div>
-    </div>
-    <h2 class="s-title">Proyectos que <span class="italic">hablan</span> por sí solos.</h2>
-    <p class="s-desc">Cada web es única. Sin plantillas, sin atajos. Solo diseño pensado para el negocio específico. Haz clic en cualquier proyecto para verlo en detalle.</p>
-  </div>
-
-  <div class="work-grid">
-
-    <div class="work-item reveal-scale" data-url="https://restaurante-la-braseria.vercel.app" data-title="La Brasería de Alcalá">
-      <div class="work-visual work-1">
-        <div class="browser-frame">
-          <div class="browser-bar">
-            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-            <div class="url">restaurante-la-braseria.vercel.app</div>
-          </div>
-          <div class="browser-content">
-            <div class="bc-inner">
-              <div class="bc-brand">La Brasería</div>
-              <div class="bc-sub">de Alcalá</div>
-              <div class="bc-line"></div>
-              <div class="bc-menu"><span>CARTA</span><span>RESERVA</span><span>CONTACTO</span></div>
-            </div>
-            <div class="bc-hover-hint">Ver en nueva pestaña ↗</div>
-          </div>
-        </div>
-      </div>
-      <div class="work-info">
-        <div>
-          <h3 class="work-title">La Brasería <span class="italic">de Alcalá</span></h3>
-          <p class="work-desc">Web para restaurante con menú digital, reservas por WhatsApp y mapa integrado. Diseño cálido que abre el apetito.</p>
-        </div>
-        <div class="work-meta">
-          <span><span class="label">Año</span> 2026</span>
-          <span><span class="label">Sector</span> Restauración</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="work-item offset-r reveal-scale" data-url="https://cafeteria-alma-grano.vercel.app" data-title="Alma & Grano">
-      <div class="work-visual work-2">
-        <div class="browser-frame">
-          <div class="browser-bar">
-            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-            <div class="url">cafeteria-alma-grano.vercel.app</div>
-          </div>
-          <div class="browser-content">
-            <div class="bc-inner">
-              <div class="bc-brand">Alma & Grano</div>
-              <div class="bc-sub">Café de especialidad</div>
-              <div class="bc-line"></div>
-              <div class="bc-menu"><span>MENÚ</span><span>HORARIOS</span><span>UBICACIÓN</span></div>
-            </div>
-            <div class="bc-hover-hint">Ver en nueva pestaña ↗</div>
-          </div>
-        </div>
-      </div>
-      <div class="work-info">
-        <div>
-          <h3 class="work-title">Alma & <span class="italic">Grano</span></h3>
-          <p class="work-desc">Cafetería gourmet con identidad visual refinada. Carta, galería y contacto directo en una web que respira elegancia.</p>
-        </div>
-        <div class="work-meta">
-          <span><span class="label">Año</span> 2026</span>
-          <span><span class="label">Sector</span> Café · Gastronomía</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="work-item offset-l reveal-scale" data-url="https://tattoo-tinta-y-alma.vercel.app" data-title="Tinta & Alma">
-      <div class="work-visual work-3">
-        <div class="browser-frame">
-          <div class="browser-bar">
-            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-            <div class="url">tattoo-tinta-y-alma.vercel.app</div>
-          </div>
-          <div class="browser-content">
-            <div class="bc-inner">
-              <div class="bc-brand">Tinta & Alma</div>
-              <div class="bc-sub">Tattoo Studio</div>
-              <div class="bc-line"></div>
-              <div class="bc-menu"><span>ARTISTAS</span><span>PORTFOLIO</span><span>CITA</span></div>
-            </div>
-            <div class="bc-hover-hint">Ver en nueva pestaña ↗</div>
-          </div>
-        </div>
-      </div>
-      <div class="work-info">
-        <div>
-          <h3 class="work-title">Tinta & <span class="italic">Alma</span></h3>
-          <p class="work-desc">Estudio de tatuaje con portfolio visual de artistas, galería inmersiva y reserva online. Diseño que respira el arte.</p>
-        </div>
-        <div class="work-meta">
-          <span><span class="label">Año</span> 2026</span>
-          <span><span class="label">Sector</span> Tattoo · Arte</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROCESO -->
-<div class="process" id="proceso">
-  <div class="process-inner">
-    <div class="reveal">
-      <div class="s-eyebrow">
-        <span class="num">02</span>
-        <span>El proceso</span>
-        <div class="line-h"></div>
-      </div>
-      <h2 class="s-title">De la idea a <span class="italic">online</span> en 7 días.</h2>
-      <p class="s-desc">Un proceso claro, sin sorpresas. Tú te centras en tu negocio. Yo me encargo del resto.</p>
-    </div>
-
-    <div class="process-grid">
-      <div class="process-step reveal">
-        <div class="p-num">01</div>
-        <div class="p-label">Conversación</div>
-        <h3>Hablamos</h3>
-        <p>Me cuentas tu negocio, tu visión, qué necesitas. Yo escucho y tomo notas.</p>
-      </div>
-      <div class="process-step reveal">
-        <div class="p-num">02</div>
-        <div class="p-label">Diseño</div>
-        <h3>Creo</h3>
-        <p>Investigo tu sector, analizo referencias, y diseño una web única para ti.</p>
-      </div>
-      <div class="process-step reveal">
-        <div class="p-num">03</div>
-        <div class="p-label">Revisión</div>
-        <h3>Ajustamos</h3>
-        <p>La ves, me das feedback, y pulimos detalles hasta que esté perfecta.</p>
-      </div>
-      <div class="process-step reveal">
-        <div class="p-num">04</div>
-        <div class="p-label">Lanzamiento</div>
-        <h3>Online</h3>
-        <p>Publicamos. Tu web está viva. Tus clientes te encuentran.</p>
-      </div>
-    </div>
-  </div>
 </div>
-
-<!-- PLANES -->
-<section id="planes">
-  <div class="reveal">
-    <div class="s-eyebrow">
-      <span class="num">03</span>
-      <span>Planes</span>
-      <div class="line-h"></div>
-    </div>
-    <h2 class="s-title">Tres caminos, una <span class="italic">misma obsesión</span>.</h2>
-    <p class="s-desc">Cada plan está pensado para un momento distinto del negocio. Tú eliges el que encaja.</p>
-  </div>
-
-  <div class="plans-grid">
-
-    <div class="plan reveal">
-      <h3>Básico</h3>
-      <p class="plan-for">Para empezar a existir en Google con lo esencial.</p>
-      <div class="price-range">A partir de 350€</div>
-      <ul>
-        <li>Web de 4 secciones</li>
-        <li>Diseño responsive</li>
-        <li>SEO básico</li>
-        <li>Botón WhatsApp</li>
-        <li>Google Maps</li>
-        <li>Hosting 1 año incluido</li>
-        <li>Entrega en 5 días</li>
-      </ul>
-      <a href="https://wa.me/34695248495" class="plan-cta"><span>Solicitar presupuesto</span></a>
-    </div>
-
-    <div class="plan featured reveal">
-      <span class="tag">★ Más elegido</span>
-      <h3>Profesional</h3>
-      <p class="plan-for">El equilibrio perfecto entre inversión y resultado.</p>
-      <div class="price-range">A partir de 600€</div>
-      <ul>
-        <li>Todo lo del plan Básico</li>
-        <li>Web de 6+ secciones</li>
-        <li>Formulario de contacto</li>
-        <li>Galería de fotos / portfolio</li>
-        <li>Testimonios de clientes</li>
-        <li>Google My Business</li>
-        <li>SEO local optimizado</li>
-        <li>Animaciones suaves</li>
-      </ul>
-      <a href="https://wa.me/34695248495" class="plan-cta"><span>Solicitar presupuesto</span></a>
-    </div>
-
-    <div class="plan reveal">
-      <h3>Premium</h3>
-      <p class="plan-for">Para quienes quieren marcar la diferencia.</p>
-      <div class="price-range">A partir de 900€</div>
-      <ul>
-        <li>Todo lo del plan Profesional</li>
-        <li>Diseño 100% personalizado</li>
-        <li>Animaciones cinematográficas</li>
-        <li>Múltiples CTAs estratégicos</li>
-        <li>Optimización de velocidad</li>
-        <li>3 meses de mantenimiento</li>
-        <li>2 rondas de revisión</li>
-        <li>Manual de uso</li>
-      </ul>
-      <a href="https://wa.me/34695248495" class="plan-cta"><span>Solicitar presupuesto</span></a>
-    </div>
-
-  </div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 0; position: relative; z-index: 2">
+<p style="margin: 0 0 8px; font-size: 16px; font-weight: 500"><span aria-hidden="true" style="color: #D7FF3C">★★★★★</span> <span data-t="rating"></span></p>
+<h1 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(120px, 24vw, 330px); line-height: 0.8; letter-spacing: -0.01em; margin-left: -0.04em; white-space: nowrap"><span data-t="h1a"></span></h1>
+<p style="margin: -0.1em 0 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(56px, 10vw, 140px); line-height: 0.9; color: #D7FF3C"><span data-t="h1b"></span></p>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 36px 24px 56px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; justify-content: space-between; position: relative; z-index: 2">
+<p style="margin: 0; flex: 1 1 380px; max-width: 30em; font-size: 20px; line-height: 1.5"><span data-t="lead"></span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#mapa" style="text-decoration: none; background: #F3F1EA; color: #0E0F1A; padding: 18px 28px; border-radius: 999px; font-weight: 700; font-size: 17px"><span data-t="ctaMap"></span></a>
+<a href="tel:+34687337744" style="text-decoration: none; border: 2px solid #F3F1EA; color: #F3F1EA; padding: 16px 26px; border-radius: 999px; font-weight: 700; font-size: 17px">687 33 77 44</a>
+</div>
+</div>
+<p style="position: absolute; right: 24px; top: 140px; z-index: 1; margin: 0; background: #0E0F1A; padding: 8px 12px; border-radius: 8px; font-size: 13px">Fondo: foto real de Aitana tratando a un deportista</p>
 </section>
 
-<!-- SOBRE EL ESTUDIO -->
-<section id="sobre" class="about">
-  <div class="about-visual reveal">
-    <div class="about-initial">N</div>
-    <div class="about-visual-inner">
-      <div class="about-emoji">🌙</div>
-      <div class="about-tag">NOCTA · STUDIO</div>
-      <div class="about-name">Diseño con <span class="italic">alma</span></div>
-    </div>
-  </div>
+<div style="background: #D7FF3C; color: #0E0F1A; padding: 16px 0; white-space: nowrap; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.02em">Fisio deportiva · Dolor crónico · Punción seca · Readaptación · Clubes · Niños deportistas · Osteopatía · Fisio deportiva · Dolor crónico</div>
 
-  <div class="about-content reveal">
-    <div class="s-eyebrow" style="margin-bottom:20px">
-      <span class="num">04</span>
-      <span>El estudio</span>
-      <div class="line-h"></div>
-    </div>
-    <h2>Cada proyecto, una <span class="italic">obsesión</span>.</h2>
-    <p>
-      Nocta Studio nació de una idea simple: <b>los negocios pequeños merecen el mismo nivel de diseño que los grandes</b>.
-      Cada web que sale de aquí se trabaja como si fuera la única.
-    </p>
-    <p>
-      Nada de plantillas. Nada de atajos. Investigamos el sector, entendemos el negocio, y creamos una web que refleja lo que lo hace único.
-      <b>Trato directo, sin intermediarios</b>, porque creemos que la mejor manera de entender un proyecto es hablar con quien lo va a usar.
-    </p>
-    <p>
-      Si quieres una web que esté a la altura de lo que haces, estás en el sitio correcto.
-    </p>
-    <div class="about-sig">— Nocta Studio</div>
-  </div>
+<section id="mapa" style="background: #F3F1EA; color: #0E0F1A">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 100%">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(64px, 9vw, 120px); line-height: 0.9"><span data-t="mapTitle"></span></h2>
+<p style="margin: 10px 0 0; font-size: 19px; color: #3A3C4A"><span data-t="mapSub"></span></p>
+</div>
+<div style="flex: 0 0 300px; margin: 0 auto; position: relative; width: 300px; height: 560px">
+<svg aria-hidden="true" viewBox="0 0 300 560" width="300" height="560" fill="none" stroke="#0E0F1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="150" cy="52" r="34"/>
+<path d="M150 86v18M96 118c18-10 36-14 54-14s36 4 54 14l14 120M96 118l-14 120M118 120l4 150h56l4-150M122 270l-8 140-4 130M178 270l8 140 4 130M150 280v40"/>
+<path d="M82 238l-10 84M218 238l10 84"/>
+</svg>
+<div id="zones" style="display:contents"></div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; background: #1F2BD1; color: #F3F1EA; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 28px; color: #D7FF3C"><span data-t="pain"></span> <span id="curNameLower"></span></p>
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 56px; line-height: 0.95" id="curName"></h3>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<strong style="font-size: 15px"><span data-t="common"></span></strong>
+<span style="font-size: 18px; line-height: 1.5" id="curCommon"></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<strong style="font-size: 15px"><span data-t="how"></span></strong>
+<span style="font-size: 18px; line-height: 1.5" id="curHow"></span>
+</div>
+<a id="curWa" href="#" style="align-self: flex-start; text-decoration: none; background: #D7FF3C; color: #0E0F1A; padding: 18px 28px; border-radius: 999px; font-weight: 700; font-size: 17px"><span data-t="write"></span> “<span id="curMsg"></span>”</a>
+<span style="font-size: 13px; color: #C9CCF2"><span data-t="disclaimer"></span></span>
+</div>
+</div>
 </section>
 
-<!-- FAQ -->
-<section>
-  <div class="reveal">
-    <div class="s-eyebrow">
-      <span class="num">05</span>
-      <span>Preguntas frecuentes</span>
-      <div class="line-h"></div>
-    </div>
-    <h2 class="s-title">Lo que me <span class="italic">suelen preguntar</span>.</h2>
-  </div>
-
-  <div class="faq-list">
-    <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-      <div class="faq-q">
-        <h3>¿Cuánto tarda en estar lista mi web?</h3>
-        <div class="faq-toggle"></div>
-      </div>
-      <div class="faq-a">
-        <p>Depende del plan. Básico: 5 días. Profesional: 7 días. Premium: 10 días. Todos son días laborables y empiezan a contar desde que me envías el material (fotos, textos, logo).</p>
-      </div>
-    </div>
-
-    <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-      <div class="faq-q">
-        <h3>¿Y si no tengo fotos ni textos preparados?</h3>
-        <div class="faq-toggle"></div>
-      </div>
-      <div class="faq-a">
-        <p>No pasa nada. Te ayudo a prepararlos. Podemos hacer una sesión de fotos rápida con móvil profesional por 50€ extra, y los textos los escribo yo basándome en lo que me cuentes sobre tu negocio.</p>
-      </div>
-    </div>
-
-    <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-      <div class="faq-q">
-        <h3>¿Cómo se paga?</h3>
-        <div class="faq-toggle"></div>
-      </div>
-      <div class="faq-a">
-        <p>50% al aceptar el presupuesto para empezar, y el otro 50% a la entrega. Acepto Bizum, transferencia o efectivo. Sin sorpresas, sin cuotas ocultas.</p>
-      </div>
-    </div>
-
-    <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-      <div class="faq-q">
-        <h3>¿Qué pasa después de entregar la web?</h3>
-        <div class="faq-toggle"></div>
-      </div>
-      <div class="faq-a">
-        <p>La web es tuya. El código, el diseño, todo. Si quieres que me encargue de los cambios y actualizaciones, ofrezco mantenimiento mensual desde 40€/mes. Si prefieres llevarla tú, te la entrego y adelante.</p>
-      </div>
-    </div>
-
-    <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-      <div class="faq-q">
-        <h3>¿Puedo ver un ejemplo antes de contratar?</h3>
-        <div class="faq-toggle"></div>
-      </div>
-      <div class="faq-a">
-        <p>Claro. Si me dices a qué se dedica tu negocio, te puedo hacer un boceto rápido de cómo quedaría tu web — totalmente gratis y sin compromiso. Así ves la calidad con algo concreto delante.</p>
-      </div>
-    </div>
-
-    <div class="faq-item reveal" onclick="this.classList.toggle('open')">
-      <div class="faq-q">
-        <h3>¿Dónde trabajas?</h3>
-        <div class="faq-toggle"></div>
-      </div>
-      <div class="faq-a">
-        <p>Trabajo en remoto con clientes de cualquier parte. El proceso es 100% online (WhatsApp, email, videollamada), así que da igual dónde estés. Si estás cerca y quieres una reunión presencial, también se puede.</p>
-      </div>
-    </div>
-  </div>
+<section style="background: #0E0F1A">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 110px); line-height: 0.9">Sales sabiendo <span style="font-family: 'Instrument Serif', serif; font-style: italic">qué te pasa.</span></h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 28px">
+<li style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 110px; line-height: 0.8; color: #D7FF3C">1</span><strong style="font-size: 21px">Te escucho y te valoro</strong><span style="line-height: 1.55; color: #C8C9D3">Cómo empezó, qué te impide hacer y cómo se mueve tu cuerpo.</span></li>
+<li style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 110px; line-height: 0.8; color: #D7FF3C">2</span><strong style="font-size: 21px">Te lo explico claro</strong><span style="line-height: 1.55; color: #C8C9D3">Qué tienes y por qué. Sin palabras raras.</span></li>
+<li style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 110px; line-height: 0.8; color: #D7FF3C">3</span><strong style="font-size: 21px">Lo tratamos</strong><span style="line-height: 1.55; color: #C8C9D3">Terapia manual y [técnicas que confirme Aitana].</span></li>
+<li style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 110px; line-height: 0.8; color: #D7FF3C">4</span><strong style="font-size: 21px">Que no vuelva</strong><span style="line-height: 1.55; color: #C8C9D3">Ejercicios para casa y pautas para prevenir la próxima.</span></li>
+</ol>
+</div>
 </section>
 
-<!-- CTA FINAL -->
-<section class="cta-final">
-  <div class="reveal">
-    <h2>¿Listo para <span class="italic">destacar</span>?</h2>
-    <p>Cuéntame sobre tu negocio. Hablamos de lo que necesitas y te hago una propuesta sin compromiso.</p>
-    <div class="cta-final-buttons">
-      <a href="https://wa.me/34695248495" class="btn-primary">
-        <span>Escríbeme por WhatsApp <span class="arrow">→</span></span>
-      </a>
-      <a href="/cuestionario.html" class="btn-ghost">
-        Rellenar cuestionario
-      </a>
-    </div>
-  </div>
+<section style="background: #F3F1EA; color: #0E0F1A">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 110px); line-height: 0.9">Qué trato</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3A3C4A">Tres carreras y muchos años de formación [cuáles] al servicio de una sola cosa: que vuelvas a moverte bien.</p>
+<div class="phl" role="img" aria-label="Hueco para foto real de Aitana trabajando" style="min-height: 300px; border-radius: 24px; display: flex; align-items: flex-end; padding: 16px">
+<span style="background: #0E0F1A; color: #F3F1EA; padding: 8px 12px; border-radius: 8px; font-size: 13px">Foto real: sus manos tratando, sin posar</span>
+</div>
+</div>
+<ul style="flex: 1 1 460px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 20px; font-weight: 500">
+<li style="padding: 16px 0; border-bottom: 2px solid #0E0F1A">Fisioterapia deportiva</li>
+<li style="padding: 16px 0; border-bottom: 2px solid #0E0F1A">Lesiones y traumatología</li>
+<li style="padding: 16px 0; border-bottom: 2px solid #0E0F1A">Espalda, cuello y dolor crónico</li>
+<li style="padding: 16px 0; border-bottom: 2px solid #0E0F1A">Punción seca</li>
+<li style="padding: 16px 0; border-bottom: 2px solid #0E0F1A">Masaje de descarga</li>
+<li style="padding: 16px 0; border-bottom: 2px solid #0E0F1A">Readaptación tras lesión y ejercicio terapéutico</li>
+<li style="padding: 16px 0; border-bottom: 2px solid #0E0F1A">Osteopatía</li>
+<li style="padding: 16px 0; border-bottom: 2px solid #0E0F1A">Ecografía, infiltraciones y certificados, con médico colaborador</li>
+</ul>
+</div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand">
-        <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
-          <circle cx="16" cy="16" r="14" stroke="#d4b671" stroke-width="1.5"/>
-          <path d="M10 10 L22 22 M22 10 L10 22" stroke="#5b7cff" stroke-width="1" opacity=".5"/>
-          <circle cx="16" cy="16" r="3" fill="#d4b671"/>
-        </svg>
-        <span class="footer-brand-text">NOCTA <b>STUDIO</b></span>
-      </div>
-      <p class="tagline">Estudio de diseño web especializado en negocios que quieren destacar. Cada proyecto, una obsesión.</p>
-    </div>
+<section id="reserva" style="background: #1F2BD1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 110px); line-height: 0.9">Reserva tú <span style="font-family: 'Instrument Serif', serif; font-style: italic">sola.</span></h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5">Elige día y hora, recibe un recordatorio y, si no puedes venir, cambia o cancela tu cita desde el móvil.</p>
+<p style="margin: 0; font-size: 15px; color: #C9CCF2">Para Aitana: menos WhatsApps de "¿tienes hueco?" y menos cancelaciones de última hora. [Sistema de reservas a elegir en la videollamada]</p>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #F3F1EA; color: #0E0F1A; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<strong style="font-size: 17px">1. Elige día</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div id="days" style="display:contents"></div>
+</div>
+<strong style="font-size: 17px">2. Elige hora</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div id="slots" style="display:contents"></div>
+</div>
+<p id="bookingText" style="margin: 0; font-size: 16px" aria-live="polite"></p>
+<button type="button" style="align-self: flex-start; font: 700 17px 'DM Sans', sans-serif; background: #1F2BD1; color: #F3F1EA; border: 0; border-radius: 999px; padding: 18px 28px; cursor: pointer">Confirmar reserva</button>
+</div>
+</div>
+</section>
 
-    <div>
-      <h4>Navegación</h4>
-      <ul>
-        <li><a href="#trabajos">Trabajos</a></li>
-        <li><a href="#proceso">Proceso</a></li>
-        <li><a href="#planes">Planes</a></li>
-        <li><a href="#sobre">Estudio</a></li>
-      </ul>
-    </div>
+<section style="background: #0E0F1A">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 110px); line-height: 0.9">Bonos</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 260px; border: 2px solid #F3F1EA; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 44px">5 sesiones</span><span style="font-size: 18px">[PRECIO]</span><span style="color: #C8C9D3; line-height: 1.5">Para un tratamiento completo, sin pensar en cada cita.</span><a href="#reserva" style="align-self: flex-start; text-decoration: none; background: #D7FF3C; color: #0E0F1A; padding: 14px 22px; border-radius: 999px; font-weight: 700">Comprar bono</a></div>
+<div style="flex: 1 1 260px; border: 2px solid #D7FF3C; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: #D7FF3C">10 sesiones</span><span style="font-size: 18px">[PRECIO]</span><span style="color: #C8C9D3; line-height: 1.5">Para dolor crónico o una recuperación larga.</span><a href="#reserva" style="align-self: flex-start; text-decoration: none; background: #D7FF3C; color: #0E0F1A; padding: 14px 22px; border-radius: 999px; font-weight: 700">Comprar bono</a></div>
+<div style="flex: 1 1 260px; border: 2px solid #F3F1EA; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 44px">Deportista federado</span><span style="font-size: 18px">[PRECIO]</span><span style="color: #C8C9D3; line-height: 1.5">Descarga y prevención durante la temporada.</span><a href="#reserva" style="align-self: flex-start; text-decoration: none; background: #D7FF3C; color: #0E0F1A; padding: 14px 22px; border-radius: 999px; font-weight: 700">Comprar bono</a></div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #C8C9D3">Pago online seguro. El dinero entra antes de la sesión. [Pasarela a elegir en la videollamada]</p>
+</div>
+</section>
 
-    <div>
-      <h4>Contacto</h4>
-      <ul>
-        <li><a href="https://wa.me/34695248495">695 248 495</a></li>
-        <li><a href="mailto:contactonocta.studio@gmail.com">contactonocta.studio@gmail.com</a></li>
-        <li><a href="https://instagram.com/nocta.studio" target="_blank">Instagram</a></li>
-      </ul>
-    </div>
-  </div>
+<section style="background: #D7FF3C; color: #0E0F1A">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 110px); line-height: 0.9">Clubes y equipos</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.5">Trabajo con un club a nivel profesional [nombre, si quiere] y atiendo a deportistas de otros clubes en consulta y en eventos. Prevención, descarga y vuelta al juego tras una lesión. También con niños y niñas deportistas.</p>
+</div>
+<a id="waClub" href="#" style="flex: 0 0 auto; text-decoration: none; background: #0E0F1A; color: #D7FF3C; padding: 22px 32px; border-radius: 999px; font-weight: 700; font-size: 18px">Tengo un club, hablemos</a>
+</div>
+</section>
 
-  <div class="footer-bottom">
-    <p>© 2026 Nocta Studio</p>
-    <p>Diseñado con cuidado</p>
-  </div>
+<section style="background: #F3F1EA; color: #0E0F1A">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(120px, 16vw, 220px); line-height: 0.8">5,0</span>
+<span style="font-size: 18px"><span aria-hidden="true">★★★★★</span> 37 reseñas en Google</span>
+</div>
+<figure style="flex: 2 1 480px; margin: 0; display: flex; flex-direction: column; gap: 18px">
+<blockquote style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15">“[Reseña real de Google, con nombre. Ideal: la de alguien que vino de vacaciones y pudo seguir su viaje.]”</blockquote>
+<figcaption style="font-size: 16px; color: #3A3C4A">[Nombre] · Google</figcaption>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Clinica+fisioterapia+Aitana+Arroyo+Los+Llanos" style="color: #1F2BD1; font-weight: 700">Leer las 37 reseñas</a>
+</figure>
+</div>
+</section>
+
+<section style="background: #1F2BD1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 110px); line-height: 0.9">En plena plaza</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5">Plaza de la Constitución, Los Llanos de Aridane.</p>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; font-size: 18px">
+<dt style="font-weight: 700">Lun, mié, jue y vie</dt><dd style="margin: 0">9:00 – 20:00</dd>
+<dt style="font-weight: 700">Martes</dt><dd style="margin: 0">9:00 – 14:00</dd>
+<dt style="font-weight: 700">Sáb y dom</dt><dd style="margin: 0">Cerrado</dd>
+</dl>
+<p style="margin: 0; font-size: 17px">Sesión <strong>[PRECIO]</strong> · Primera visita <strong>[PRECIO]</strong></p>
+</div>
+<div class="phl" role="img" aria-label="Hueco para foto real de la fachada de la clínica" style="flex: 1 1 380px; min-width: 0; min-height: 360px; border-radius: 28px; display: flex; align-items: flex-end; padding: 20px; box-sizing: border-box">
+<span style="background: #0E0F1A; padding: 8px 12px; border-radius: 8px; font-size: 14px">Foto real: la puerta de la clínica desde la plaza</span>
+</div>
+</div>
+</section>
+
+<section style="background: #D7FF3C; color: #0E0F1A">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(64px, 10vw, 150px); line-height: 0.85">Pide tu cita</h2>
+<a id="waGeneral" href="#" style="text-decoration: none; background: #0E0F1A; color: #D7FF3C; padding: 22px 34px; border-radius: 999px; font-weight: 700; font-size: 20px">WhatsApp · 687 33 77 44</a>
+</div>
+</section>
+
+<footer style="background: #0E0F1A; color: #C8C9D3">
+<div style="max-width: 1240px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px">
+<span>Aitana Arroyo Fisioterapia · Nº colegiada [Nº] · Los Llanos de Aridane, La Palma</span>
+<span>Aviso legal · Privacidad · Cookies</span>
+</div>
 </footer>
 
-<a href="https://wa.me/34695248495" class="wa-float" title="WhatsApp">💬</a>
-
-<!-- MODAL -->
-<div class="modal" id="modal">
-  <div class="modal-content">
-    <div class="modal-header">
-      <div class="modal-title" id="modalTitle">Proyecto</div>
-      <button class="modal-close" onclick="closeModal()">×</button>
-    </div>
-    <iframe class="modal-iframe" id="modalIframe" src=""></iframe>
-    <div class="modal-footer">
-      <span class="modal-url" id="modalUrl"></span>
-      <a href="#" target="_blank" class="modal-external" id="modalExternal">Abrir en nueva pestaña →</a>
-    </div>
-  </div>
 </div>
-
 <script>
-// CUSTOM CURSOR
-const cursor = document.getElementById('cursor');
-const cursorRing = document.getElementById('cursorRing');
-let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+(function () {
+  var PHONE = '34687337744';
+  var wa = function (m) { return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(m); };
+  var Z = [
+    { id: 'cuello', x: 150, y: 96, art: 'el cuello', es: ['Cuello', 'Contracturas, rigidez al girar, dolor de cabeza de tensión.', 'Liberamos la zona y corregimos la postura que lo provoca.'], en: ['Neck', 'Stiffness, tension headaches, pain when turning.', 'We release the area and fix the posture behind it.'] },
+    { id: 'hombro', x: 214, y: 128, art: 'el hombro', es: ['Hombro', 'Dolor al levantar el brazo, sobrecargas de gimnasio o de nadar.', 'Valoramos el movimiento y recuperamos fuerza y rango.'], en: ['Shoulder', 'Pain lifting the arm, gym or swimming overload.', 'We assess movement and rebuild strength and range.'] },
+    { id: 'espalda', x: 150, y: 175, art: 'la espalda', es: ['Espalda', 'Contracturas que vuelven, dolor de trabajo o de postura.', 'Tratamos el dolor y buscamos por qué se repite.'], en: ['Back', 'Recurring knots, pain from work or posture.', 'We treat the pain and find why it keeps coming back.'] },
+    { id: 'lumbar', x: 150, y: 250, art: 'la zona lumbar', es: ['Lumbar', 'Lumbago, ciática, dolor al agacharte o al estar sentado.', 'Aliviamos la crisis y te damos ejercicios para que no vuelva.'], en: ['Lower back', 'Low back pain, sciatica, pain when sitting or bending.', 'We ease the flare-up and give you exercises to prevent it.'] },
+    { id: 'rodilla', x: 118, y: 410, art: 'la rodilla', es: ['Rodilla', 'Dolor al correr o bajar escaleras, golpes y torceduras jugando.', 'Tratamos la lesión y preparamos tu vuelta al deporte.'], en: ['Knee', 'Pain when running or on stairs, knocks and twists in sport.', 'We treat the injury and plan your return to sport.'] },
+    { id: 'tobillo', x: 186, y: 520, art: 'el tobillo', es: ['Tobillo', 'Esguinces, torceduras en el sendero o en el campo.', 'Bajamos la inflamación y recuperamos estabilidad.'], en: ['Ankle', 'Sprains and twists on the trail or the pitch.', 'We reduce swelling and rebuild stability.'] }
+  ];
+  var TXT = {
+    es: { langBtn: 'EN', langLabel: 'Ver en inglés', cta: 'Reservar cita', rating: '5,0 en Google · 37 reseñas', h1a: 'Muévete', h1b: 'sin dolor.', lead: 'Te trato como me gustaría que me trataran a mí. Fisioterapia deportiva, lesiones y dolor crónico en plena plaza de Los Llanos.', ctaMap: '¿Dónde te duele?', mapTitle: '¿Dónde te duele?', mapSub: 'Toca la zona y escríbeme directamente por WhatsApp.', pain: 'Te duele', common: 'Lo más habitual', how: 'Cómo lo trabajo', write: 'Escribir:', disclaimer: 'Orientativo. Cada caso se valora en consulta. [Textos a revisar con Aitana]' },
+    en: { langBtn: 'ES', langLabel: 'Ver en español', cta: 'Book now', rating: '5.0 on Google · 37 reviews', h1a: 'Move', h1b: 'pain free.', lead: 'I treat you the way I would want to be treated. Sports physio, injuries and chronic pain, right on the main square of Los Llanos.', ctaMap: 'Where does it hurt?', mapTitle: 'Where does it hurt?', mapSub: 'Tap the area and message me on WhatsApp.', pain: 'Pain in the', common: 'Most common', how: 'How I treat it', write: 'Send:', disclaimer: 'For guidance only. Every case is assessed in person.' }
+  };
+  var D = [['lun', 'Lun 14'], ['mar', 'Mar 15'], ['mie', 'Mié 16'], ['jue', 'Jue 17']];
+  var st = { zone: 'rodilla', lang: 'es', day: 'mie', slot: '17:30' };
+  var $ = function (id) { return document.getElementById(id); };
 
-document.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  cursor.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
-});
-
-function animateRing() {
-  ringX += (mouseX - ringX) * 0.15;
-  ringY += (mouseY - ringY) * 0.15;
-  cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-  requestAnimationFrame(animateRing);
-}
-animateRing();
-
-// CURSOR HOVER EFFECTS
-document.querySelectorAll('a, button, .work-item, .faq-item, .plan').forEach(el => {
-  el.addEventListener('mouseenter', () => cursorRing.classList.add('hovering'));
-  el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovering'));
-});
-
-// SCROLL PROGRESS
-const progressBar = document.getElementById('progressBar');
-window.addEventListener('scroll', () => {
-  const height = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = (window.scrollY / height) * 100;
-  progressBar.style.width = progress + '%';
-});
-
-// NAV SCROLL
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 50);
-});
-
-// REVEAL ANIMATIONS
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => entry.target.classList.add('in'), i * 80);
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
-
-document.querySelectorAll('.reveal, .reveal-scale').forEach(el => observer.observe(el));
-
-// PARALLAX ORBS
-document.addEventListener('mousemove', (e) => {
-  const x = (e.clientX / window.innerWidth - 0.5) * 50;
-  const y = (e.clientY / window.innerHeight - 0.5) * 50;
-  document.querySelector('.glow-orb-1').style.transform = `translate(${x}px, ${y}px)`;
-  document.querySelector('.glow-orb-2').style.transform = `translate(${-x}px, ${-y}px)`;
-  document.querySelector('.glow-orb-3').style.transform = `translate(calc(-50% + ${x*0.5}px), calc(-50% + ${y*0.5}px))`;
-});
-
-// MODAL FOR PROJECTS
-const modal = document.getElementById('modal');
-const modalIframe = document.getElementById('modalIframe');
-const modalTitle = document.getElementById('modalTitle');
-const modalUrl = document.getElementById('modalUrl');
-const modalExternal = document.getElementById('modalExternal');
-
-document.querySelectorAll('.work-item').forEach(item => {
-  item.style.cursor = 'pointer';
-  item.addEventListener('click', (e) => {
-    e.preventDefault();
-    const url = item.dataset.url;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  });
-});
-
-function closeModal() {
-  modal.classList.remove('active');
-  modalIframe.src = '';
-  document.body.style.overflow = '';
-}
-
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) closeModal();
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModal();
-});
-
-// SCROLL PARALLAX ON HERO BG TEXT
-const heroBgText = document.querySelector('.hero-bg-text');
-window.addEventListener('scroll', () => {
-  const scroll = window.scrollY;
-  if (heroBgText) {
-    heroBgText.style.transform = `translate(-50%, ${-20 - scroll * 0.3}px)`;
+  function chipStyle(el, on) {
+    el.style.font = '700 15px DM Sans, sans-serif';
+    el.style.minHeight = '44px';
+    el.style.padding = '0 18px';
+    el.style.borderRadius = '999px';
+    el.style.cursor = 'pointer';
+    el.style.border = '2px solid #0E0F1A';
+    el.style.background = on ? '#0E0F1A' : 'transparent';
+    el.style.color = on ? '#F3F1EA' : '#0E0F1A';
   }
-});
+
+  function button(label, pressed) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    return b;
+  }
+
+  function render() {
+    var es = st.lang === 'es';
+    var t = TXT[st.lang];
+    document.documentElement.lang = st.lang;
+
+    document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = t[n.getAttribute('data-t')]; });
+    $('langBtn').setAttribute('aria-label', t.langLabel);
+
+    var zones = $('zones');
+    zones.textContent = '';
+    Z.forEach(function (z) {
+      var d = es ? z.es : z.en;
+      var on = st.zone === z.id;
+      var b = button(d[0], on);
+      b.setAttribute('aria-label', d[0]);
+      b.style.position = 'absolute';
+      b.style.left = z.x + 'px';
+      b.style.top = z.y + 'px';
+      b.style.transform = 'translate(-50%, -50%)';
+      b.style.minWidth = '44px';
+      b.style.height = '44px';
+      b.style.padding = '0 14px';
+      b.style.borderRadius = '999px';
+      b.style.font = '700 14px DM Sans, sans-serif';
+      b.style.cursor = 'pointer';
+      b.style.background = on ? '#1F2BD1' : '#D7FF3C';
+      b.style.color = on ? '#F3F1EA' : '#0E0F1A';
+      b.style.border = '2px solid ' + (on ? '#1F2BD1' : '#0E0F1A');
+      b.addEventListener('click', function () { st.zone = z.id; render(); });
+      zones.appendChild(b);
+    });
+
+    var c = Z.filter(function (z) { return z.id === st.zone; })[0];
+    var cd = es ? c.es : c.en;
+    var msg = es ? 'Hola Aitana, me duele ' + c.art : 'Hi Aitana, I have pain in my ' + cd[0].toLowerCase();
+    $('curNameLower').textContent = es ? c.art : cd[0].toLowerCase();
+    $('curName').textContent = cd[0];
+    $('curCommon').textContent = cd[1];
+    $('curHow').textContent = cd[2];
+    $('curMsg').textContent = msg;
+    $('curWa').href = wa(msg);
+    $('waClub').href = wa('Hola Aitana, tengo un club y me gustaría hablar contigo');
+    $('waGeneral').href = wa(es ? 'Hola Aitana, quiero pedir cita' : 'Hi Aitana, I would like to book an appointment');
+
+    var days = $('days');
+    days.textContent = '';
+    D.forEach(function (x) {
+      var on = st.day === x[0];
+      var b = button(x[1], on);
+      chipStyle(b, on);
+      b.addEventListener('click', function () { st.day = x[0]; render(); });
+      days.appendChild(b);
+    });
+
+    var S = st.day === 'mar' ? ['9:00', '10:30', '12:00'] : ['9:00', '11:00', '16:00', '17:30', '19:00'];
+    var slots = $('slots');
+    slots.textContent = '';
+    S.forEach(function (h) {
+      var on = st.slot === h;
+      var b = button(h, on);
+      chipStyle(b, on);
+      b.addEventListener('click', function () { st.slot = h; render(); });
+      slots.appendChild(b);
+    });
+
+    var dayLabel = (D.filter(function (x) { return x[0] === st.day; })[0] || D[0])[1];
+    $('bookingText').textContent = S.indexOf(st.slot) >= 0
+      ? 'Tu cita: ' + dayLabel + ' a las ' + st.slot + ' · Te llegará un recordatorio el día antes.'
+      : 'Elige una hora.';
+  }
+
+  $('langBtn').addEventListener('click', function () { st.lang = st.lang === 'es' ? 'en' : 'es'; render(); });
+  render();
+})();
 </script>
 </body>
 </html>
