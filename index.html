@@ -15,7 +15,9 @@ body{margin:0;background:#0E0F1A}
 a{color:#D7FF3C}a:hover{color:#FFFFFF}
 .ph{background:repeating-linear-gradient(135deg,#2A36D8 0 14px,#2531CC 14px 28px)}
 .phl{background:repeating-linear-gradient(135deg,#E3E0D6 0 14px,#ECE9E0 14px 28px)}
-button:focus-visible,a:focus-visible{outline:3px solid #D7FF3C;outline-offset:3px}
+button:focus-visible,a:focus-visible,.f input:focus-visible{outline:3px solid #D7FF3C;outline-offset:3px}
+.f input{font:400 17px 'DM Sans',sans-serif;min-height:48px;box-sizing:border-box;width:100%;padding:0 16px;border-radius:14px;border:2px solid #F3F1EA;background:transparent;color:#F3F1EA}
+.f input::placeholder{color:#9A9CAB}
 </style>
 </head>
 <body>
@@ -116,6 +118,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #D7FF3C;outline-offset:3p
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 110px); line-height: 0.9">Reserva tú <span style="font-family: 'Instrument Serif', serif; font-style: italic">sola.</span></h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.5">Elige día y hora, recibe un recordatorio y, si no puedes venir, cambia o cancela tu cita desde el móvil.</p>
+<p style="margin: 0; font-size: 17px"><a href="#cancelar" style="font-weight: 700">¿Necesitas cambiar tu cita? Cancelar o aplazar →</a></p>
 <p style="margin: 0; font-size: 15px; color: #C9CCF2">Para Aitana: menos WhatsApps de "¿tienes hueco?" y menos cancelaciones de última hora. [Sistema de reservas a elegir en la videollamada]</p>
 </div>
 <div style="flex: 1 1 440px; min-width: 0; background: #F3F1EA; color: #0E0F1A; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
@@ -130,6 +133,32 @@ button:focus-visible,a:focus-visible{outline:3px solid #D7FF3C;outline-offset:3p
 <p id="bookingText" style="margin: 0; font-size: 16px" aria-live="polite"></p>
 <button type="button" style="align-self: flex-start; font: 700 17px 'DM Sans', sans-serif; background: #1F2BD1; color: #F3F1EA; border: 0; border-radius: 999px; padding: 18px 28px; cursor: pointer">Confirmar reserva</button>
 </div>
+</div>
+</section>
+
+<section id="cancelar" style="background: #F3F1EA; color: #0E0F1A">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 110px); line-height: 0.9">Cancelar <span style="font-family: 'Instrument Serif', serif; font-style: italic">o aplazar.</span></h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5">¿No puedes venir? Avísame y te busco otro hueco. Cuanto antes me lo digas, más fácil es que otra persona aproveche tu hora.</p>
+<p style="margin: 0; font-size: 15px; color: #3A3C4A">[Antelación mínima para cancelar o cambiar sin coste: a confirmar con Aitana]</p>
+</div>
+<form id="changeForm" class="f" style="flex: 1 1 440px; min-width: 0; background: #0E0F1A; color: #F3F1EA; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div role="group" aria-labelledby="changeLegend" style="display: flex; flex-direction: column; gap: 10px">
+<strong id="changeLegend" style="font-size: 17px">¿Qué necesitas?</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" data-mode="cancelar" aria-pressed="true" style="font: 700 15px 'DM Sans', sans-serif; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; border: 2px solid #D7FF3C; background: #D7FF3C; color: #0E0F1A">Cancelar mi cita</button>
+<button type="button" data-mode="aplazar" aria-pressed="false" style="font: 700 15px 'DM Sans', sans-serif; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; border: 2px solid #F3F1EA; background: transparent; color: #F3F1EA">Aplazar mi cita</button>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 15px">Tu nombre<input id="chName" type="text" name="name" autocomplete="name" required maxlength="80"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 15px">Día y hora de tu cita<input id="chWhen" type="text" name="when" required maxlength="80" placeholder="Ej.: miércoles 16 a las 17:30"></label>
+<div id="chNewWrap" hidden>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 15px">¿Qué día te vendría mejor? (opcional)<input id="chNew" type="text" name="newWhen" maxlength="80" placeholder="Ej.: jueves por la tarde"></label>
+</div>
+<button type="submit" style="align-self: flex-start; font: 700 17px 'DM Sans', sans-serif; background: #D7FF3C; color: #0E0F1A; border: 0; border-radius: 999px; padding: 18px 28px; cursor: pointer">Avisar por WhatsApp</button>
+<p style="margin: 0; font-size: 14px; color: #C8C9D3">Se abre WhatsApp con el mensaje ya escrito. Solo tienes que enviarlo.</p>
+</form>
 </div>
 </section>
 
@@ -314,6 +343,47 @@ button:focus-visible,a:focus-visible{outline:3px solid #D7FF3C;outline-offset:3p
 
   $('langBtn').addEventListener('click', function () { st.lang = st.lang === 'es' ? 'en' : 'es'; render(); });
   render();
+})();
+
+(function () {
+  var PHONE = '34687337744';
+  var form = document.getElementById('changeForm');
+  var chips = Array.prototype.slice.call(form.querySelectorAll('[data-mode]'));
+  var newWrap = document.getElementById('chNewWrap');
+  var mode = 'cancelar';
+
+  function setMode(next) {
+    mode = next;
+    chips.forEach(function (c) {
+      var on = c.getAttribute('data-mode') === next;
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      c.style.background = on ? '#D7FF3C' : 'transparent';
+      c.style.color = on ? '#0E0F1A' : '#F3F1EA';
+      c.style.borderColor = on ? '#D7FF3C' : '#F3F1EA';
+    });
+    newWrap.hidden = next !== 'aplazar';
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { setMode(c.getAttribute('data-mode')); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('chName').value.trim();
+    var when = document.getElementById('chWhen').value.trim();
+    var better = document.getElementById('chNew').value.trim();
+    if (!name || !when) { return; }
+    var msg = 'Hola Aitana, soy ' + name + '. ';
+    if (mode === 'cancelar') {
+      msg += 'Necesito cancelar mi cita del ' + when + '.';
+    } else {
+      msg += 'Necesito aplazar mi cita del ' + when + ' y ' + (better ? 'me vendría mejor ' + better + '.' : 'me gustaría que me propongas otro hueco.');
+    }
+    window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+
+  setMode('cancelar');
 })();
 </script>
 </body>
