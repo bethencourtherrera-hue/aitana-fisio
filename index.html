@@ -153,7 +153,7 @@ button:focus-visible,a:focus-visible,.f input:focus-visible{outline:3px solid #D
 <div id="slots" style="display:contents"></div>
 </div>
 <p id="bookingText" style="margin: 0; font-size: 16px" aria-live="polite"></p>
-<button type="button" style="align-self: flex-start; font: 700 17px 'DM Sans', sans-serif; background: #1F2BD1; color: #F3F1EA; border: 0; border-radius: 999px; padding: 18px 28px; cursor: pointer">Confirmar reserva</button>
+<a id="bookWa" href="#" target="_blank" rel="noopener" style="align-self: flex-start; text-decoration: none; font: 700 17px 'DM Sans', sans-serif; background: #1F2BD1; color: #F3F1EA; border-radius: 999px; padding: 18px 28px">Reservar por WhatsApp</a>
 </div>
 </div>
 </section>
@@ -376,8 +376,11 @@ button:focus-visible,a:focus-visible,.f input:focus-visible{outline:3px solid #D
 
     var dayLabel = (D.filter(function (x) { return x[0] === st.day; })[0] || D[0])[1];
     $('bookingText').textContent = S.indexOf(st.slot) >= 0
-      ? 'Tu cita: ' + dayLabel + ' a las ' + st.slot + ' · Te llegará un recordatorio el día antes.'
+      ? 'Tu cita: ' + dayLabel + ' a las ' + st.slot + ' · Aitana te confirma por WhatsApp.'
       : 'Elige una hora.';
+    $('bookWa').href = wa(S.indexOf(st.slot) >= 0
+      ? 'Hola Aitana, quiero reservar cita el ' + dayLabel + ' a las ' + st.slot + '. ¿Te va bien?'
+      : 'Hola Aitana, quiero pedir cita');
   }
 
   $('curNote').addEventListener('input', render);
