@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
+html{scroll-behavior:smooth}
 body{margin:0;background:#0E0F1A}
 a{color:#D7FF3C}a:hover{color:#FFFFFF}
 .ph{background:repeating-linear-gradient(135deg,#2A36D8 0 14px,#2531CC 14px 28px)}
@@ -95,7 +96,10 @@ button:focus-visible,a:focus-visible,.f input:focus-visible{outline:3px solid #D
 <textarea id="curNote" maxlength="400" rows="3"></textarea>
 </div>
 <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C9CCF2"><span data-t="preview"></span> “<span id="curMsg"></span>”</p>
-<a id="curWa" href="#" target="_blank" rel="noopener" style="align-self: flex-start; text-decoration: none; background: #D7FF3C; color: #0E0F1A; padding: 18px 28px; border-radius: 999px; font-weight: 700; font-size: 17px"><span data-t="write"></span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a id="curBook" href="#reserva" style="text-decoration: none; background: #D7FF3C; color: #0E0F1A; padding: 18px 28px; border-radius: 999px; font-weight: 700; font-size: 17px"><span data-t="write"></span></a>
+<a id="curWa" href="#" target="_blank" rel="noopener" style="color: #F3F1EA; font-weight: 700; font-size: 15px"><span data-t="direct"></span></a>
+</div>
 <span style="font-size: 13px; color: #C9CCF2"><span data-t="disclaimer"></span></span>
 </div>
 </div>
@@ -266,8 +270,8 @@ button:focus-visible,a:focus-visible,.f input:focus-visible{outline:3px solid #D
     { id: 'tobillo', x: 186, y: 520, art: 'el tobillo', es: ['Tobillo', 'Esguinces, torceduras en el sendero o en el campo.', 'Bajamos la inflamación y recuperamos estabilidad.'], en: ['Ankle', 'Sprains and twists on the trail or the pitch.', 'We reduce swelling and rebuild stability.'] }
   ];
   var TXT = {
-    es: { langBtn: 'EN', langLabel: 'Ver en inglés', cta: 'Reservar cita', rating: '5,0 en Google · 37 reseñas', h1a: 'Muévete', h1b: 'sin dolor.', lead: 'Te trato como me gustaría que me trataran a mí. Fisioterapia deportiva, lesiones y dolor crónico en plena plaza de Los Llanos.', ctaMap: '¿Dónde te duele?', mapTitle: '¿Dónde te duele?', mapSub: 'Toca la zona y escríbeme directamente por WhatsApp.', pain: 'Te duele', common: 'Lo más habitual', how: 'Cómo lo trabajo', write: 'Enviar por WhatsApp', goalQ: '¿Qué buscas en la sesión?', noteQ: 'Cuéntame un poco más (opcional)', notePh: 'Cuándo empezó, qué te impide hacer, si es de un golpe o fue poco a poco…', preview: 'Tu mensaje:', goals: ['Quitar el dolor', 'Volver al deporte', 'Que no se repita', 'Una segunda opinión'], disclaimer: 'Orientativo. Cada caso se valora en consulta. [Textos a revisar con Aitana]' },
-    en: { langBtn: 'ES', langLabel: 'Ver en español', cta: 'Book now', rating: '5.0 on Google · 37 reviews', h1a: 'Move', h1b: 'pain free.', lead: 'I treat you the way I would want to be treated. Sports physio, injuries and chronic pain, right on the main square of Los Llanos.', ctaMap: 'Where does it hurt?', mapTitle: 'Where does it hurt?', mapSub: 'Tap the area and message me on WhatsApp.', pain: 'Pain in the', common: 'Most common', how: 'How I treat it', write: 'Send on WhatsApp', goalQ: 'What do you want from the session?', noteQ: 'Tell me a bit more (optional)', notePh: 'When it started, what it stops you doing, sudden or gradual…', preview: 'Your message:', goals: ['Get rid of the pain', 'Back to sport', 'Stop it coming back', 'A second opinion'], disclaimer: 'For guidance only. Every case is assessed in person.' }
+    es: { langBtn: 'EN', langLabel: 'Ver en inglés', cta: 'Reservar cita', rating: '5,0 en Google · 37 reseñas', h1a: 'Muévete', h1b: 'sin dolor.', lead: 'Te trato como me gustaría que me trataran a mí. Fisioterapia deportiva, lesiones y dolor crónico en plena plaza de Los Llanos.', ctaMap: '¿Dónde te duele?', mapTitle: '¿Dónde te duele?', mapSub: 'Toca la zona y escríbeme directamente por WhatsApp.', pain: 'Te duele', common: 'Lo más habitual', how: 'Cómo lo trabajo', write: 'Elegir fecha y hora →', direct: 'o escríbeme ya por WhatsApp', goalQ: '¿Qué buscas en la sesión?', noteQ: 'Cuéntame un poco más (opcional)', notePh: 'Cuándo empezó, qué te impide hacer, si es de un golpe o fue poco a poco…', preview: 'Se lo enviaremos a Aitana:', goals: ['Quitar el dolor', 'Volver al deporte', 'Que no se repita', 'Una segunda opinión'], disclaimer: 'Orientativo. Cada caso se valora en consulta. [Textos a revisar con Aitana]' },
+    en: { langBtn: 'ES', langLabel: 'Ver en español', cta: 'Book now', rating: '5.0 on Google · 37 reviews', h1a: 'Move', h1b: 'pain free.', lead: 'I treat you the way I would want to be treated. Sports physio, injuries and chronic pain, right on the main square of Los Llanos.', ctaMap: 'Where does it hurt?', mapTitle: 'Where does it hurt?', mapSub: 'Tap the area and message me on WhatsApp.', pain: 'Pain in the', common: 'Most common', how: 'How I treat it', write: 'Pick date and time →', direct: 'or message me now on WhatsApp', goalQ: 'What do you want from the session?', noteQ: 'Tell me a bit more (optional)', notePh: 'When it started, what it stops you doing, sudden or gradual…', preview: 'We will send Aitana:', goals: ['Get rid of the pain', 'Back to sport', 'Stop it coming back', 'A second opinion'], disclaimer: 'For guidance only. Every case is assessed in person.' }
   };
   var D = [['lun', 'Lun 14'], ['mar', 'Mar 15'], ['mie', 'Mié 16'], ['jue', 'Jue 17']];
   var st = { zone: 'rodilla', lang: 'es', day: 'mie', slot: '17:30', goals: [] };
@@ -320,7 +324,7 @@ button:focus-visible,a:focus-visible,.f input:focus-visible{outline:3px solid #D
       b.style.background = on ? '#1F2BD1' : '#D7FF3C';
       b.style.color = on ? '#F3F1EA' : '#0E0F1A';
       b.style.border = '2px solid ' + (on ? '#1F2BD1' : '#0E0F1A');
-      b.addEventListener('click', function () { st.zone = z.id; render(); });
+      b.addEventListener('click', function () { st.zone = z.id; st.touched = true; render(); });
       zones.appendChild(b);
     });
 
@@ -339,6 +343,7 @@ button:focus-visible,a:focus-visible,.f input:focus-visible{outline:3px solid #D
       var gb = button(g, on);
       gb.className = 'chip';
       gb.addEventListener('click', function () {
+        st.touched = true;
         st.goals = on ? st.goals.filter(function (x) { return x !== i; }) : st.goals.concat(i);
         render();
       });
@@ -379,11 +384,11 @@ button:focus-visible,a:focus-visible,.f input:focus-visible{outline:3px solid #D
       ? 'Tu cita: ' + dayLabel + ' a las ' + st.slot + ' · Aitana te confirma por WhatsApp.'
       : 'Elige una hora.';
     $('bookWa').href = wa(S.indexOf(st.slot) >= 0
-      ? 'Hola Aitana, quiero reservar cita el ' + dayLabel + ' a las ' + st.slot + '. ¿Te va bien?'
-      : 'Hola Aitana, quiero pedir cita');
+      ? 'Hola Aitana, quiero reservar cita el ' + dayLabel + ' a las ' + st.slot + '. ¿Te va bien?' + (st.touched ? ' ' + msg : '')
+      : 'Hola Aitana, quiero pedir cita' + (st.touched ? '. ' + msg : ''));
   }
 
-  $('curNote').addEventListener('input', render);
+  $('curNote').addEventListener('input', function () { st.touched = true; render(); });
   $('langBtn').addEventListener('click', function () { st.lang = st.lang === 'es' ? 'en' : 'es'; render(); });
   render();
 })();
